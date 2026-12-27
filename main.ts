@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const line = "Sorry, I wasn't asleep — I was stress-testing whether this meeting could survive five minutes without me, and sadly it passed with flying colours.";
+const line = "Sorry, I wasn't asleep — I was running a five-minute resilience test on this meeting, and I'm pleased to report it passed entirely without me.";
 
 if (line.length < 1 || line.length > 160) {
   throw new Error(`entry must be 1 to 160 characters (got ${line.length})`);
