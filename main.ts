@@ -1,15 +1,15 @@
-// The Funniest One-Line Excuse for Falling Asleep in a Meeting (Node 22, standard library only).
-// Writes entry text to entry.txt in MAKEFUN_OUTPUT_DIR (default /output).
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "Sorry, I wasn't asleep — I was running a five-minute resilience test on this meeting, and I'm pleased to report it passed entirely without me.";
+const excuse: string =
+  "I was not asleep; I was giving my eyelids a chance to proofread the meeting notes from the inside.";
 
-if (line.length < 1 || line.length > 160) {
-  throw new Error(`entry must be 1 to 160 characters (got ${line.length})`);
+if (excuse.length < 1 || excuse.length > 160) {
+  throw new Error(`Excuse must be 1-160 characters, got ${excuse.length}.`);
 }
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n');
-console.log(`${line.length}/160 characters`);
-console.log(line);
+
+const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), excuse, "utf8");
+
+console.log(`${excuse.length} characters: ${excuse}`);
